@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Pizzaria Fatec</title>
+
+  <style>
+    /* ========================================================= */
+    /* RESET E CONFIGURAÇÕES INICIAIS                             */
+    /* ========================================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f8f9fa;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #333;
+    }
+
+    /* ========================================================= */
+    /* CABEÇALHO                                                  */
+    /* ========================================================= */
+    .cabecalho-principal {
+      background: #d32f2f;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      color: white;
+    }
+
+    .menu ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* ========================================================= */
+    /* CONTEÚDO PRINCIPAL                                         */
+    /* ========================================================= */
+    .conteudo-principal {
+      padding: 30px;
+      text-align: center;
+    }
+
+    .grade-de-pizzas {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .cartao-pizza {
+      background: white;
+      width: 260px;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 7px rgba(0, 0, 0, 0.1);
+    }
+
+    .botao-pedir {
+      display: inline-block;
+      background: #ff9800;
+      padding: 10px 15px;
+      border-radius: 20px;
+      margin-top: 10px;
+      font-weight: bold;
+      text-decoration: none;
+      color: black;
+    }
+
+    /* ========================================================= */
+    /* CARRINHO                                                   */
+    /* ========================================================= */
+    #carrinho-container {
+      background: #ffffff;
+      margin: 30px auto;
+      padding: 20px;
+      width: 60%;
+      border-radius: 10px;
+      box-shadow: 0 4px 7px rgba(0, 0, 0, 0.1);
+    }
+
+    #carrinho-container h2 {
+      margin-bottom: 15px;
+    }
+
+    #lista-carrinho {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .item-carrinho {
+      background: #f1f1f1;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .botao-remover {
+      background-color: #d32f2f;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #total {
+      font-weight: bold;
+      color: #2e7d32;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+
+    /* Botão de Finalizar Pedido no Carrinho */
+    .botao-finalizar {
+      display: block;
+      width: 100%;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .botao-finalizar:hover {
+      background: #1b5e20;
+    }
+
+    /* ========================================================= */
+    /* ESTILIZAÇÃO DO MODAL (REQUISITO DA ATIVIDADE 2)            */
+    /* ========================================================= */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      /* Overlay escurecido */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+
+      /* Oculto por padrão conforme os requisitos */
+      display: none;
+    }
+
+    .modal-conteudo {
+      background: white;
+      width: 450px;
+      max-width: 90%;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      text-align: left;
+    }
+
+    .modal-conteudo h3 {
+      color: #d32f2f;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #f1f1f1;
+      padding-bottom: 8px;
+    }
+
+    #resumo-itens {
+      list-style: none;
+      margin-bottom: 15px;
+      max-height: 200px;
+      overflow-y: auto;
+      /* Adiciona barra de rolagem se forem muitas pizzas */
+    }
+
+    .item-resumo {
+      padding: 6px 0;
+      border-bottom: 1px dashed #ddd;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .modal-meta {
+      margin-top: 15px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .modal-botoes {
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+      justify-content: flex-end;
+    }
+
+    .btn-modal {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-confirmar {
+      background: #2e7d32;
+      color: white;
+    }
+
+    .btn-fechar {
+      background: #757575;
+      color: white;
+    }
+
+    .btn-modal:hover {
+      opacity: 0.9;
+    }
+
+    /* ========================================================= */
+    /* RODAPÉ                                                     */
+    /* ========================================================= */
+    .rodape-principal {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="cabecalho-principal">
+    <h2>🍕 Pizzaria Fatec</h2>
+    <nav class="menu">
+      <ul>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#carrinho-container">Carrinho</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="conteudo-principal">
+    <h1>Escolha sua Pizza</h1>
+
+    <div class="grade-de-pizzas">
+      <article class="cartao-pizza">
+        <img src="https://placehold.co/200x200?text=Calabresa">
+        <h2>Calabresa</h2>
+        <p>Calabresa + Cebola</p>
+        <p>R$ 45,00</p>
+        <a href="#" class="botao-pedir" data-sabor="Calabresa" data-preco="45">
+          Pedir Agora
+        </a>
+      </article>
+
+      <article class="cartao-pizza">
+        <img src="https://placehold.co/200x200?text=Margherita">
+        <h2>Margherita</h2>
+        <p>Mussarela + Tomate + Manjericão</p>
+        <p>R$ 50,00</p>
+        <a href="#" class="botao-pedir" data-sabor="Margherita" data-preco="50">
+          Pedir Agora
+        </a>
+      </article>
+
+      <article class="cartao-pizza">
+        <img src="https://placehold.co/200x200?text=Frango">
+        <h2>Frango c/ Catupiry</h2>
+        <p>Frango + Catupiry Original</p>
+        <p>R$ 55,00</p>
+        <a href="#" class="botao-pedir" data-sabor="Frango com Catupiry" data-preco="55">
+          Pedir Agora
+        </a>
+      </article>
+    </div>
+  </main>
+
+  <div id="carrinho-container">
+    <h2>Carrinho</h2>
+    <ul id="lista-carrinho"></ul>
+    <p id="total">Total: R$ 0,00</p>
+    <!-- Botão adicionado para disparar o Modal -->
+    <button class="botao-finalizar" id="btn-finalizar">Finalizar Pedido</button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ESTRUTURA DO MODAL (REQUISITO DA ATIVIDADE 2)            -->
+  <!-- ========================================================= -->
+  <div class="modal-overlay" id="modal-pedido">
+    <div class="modal-conteudo">
+      <h3>📋 Resumo do Pedido</h3>
+
+      <!-- Elementos preenchidos dinamicamente via JS -->
+      <ul id="resumo-itens"></ul>
+
+      <div class="modal-meta">
+        <p><strong>Quantidade total de itens:</strong> <span id="resumo-qtd">0</span></p>
+        <p><strong>Soma final:</strong> <span id="resumo-total">R$ 0,00</span></p>
+      </div>
+
+      <div class="modal-botoes">
+        <button class="btn-modal btn-fechar" id="btn-fechar-modal">Fechar Modal</button>
+        <button class="btn-modal btn-confirmar" id="btn-confirmar-pedido">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+  <footer class="rodape-principal">
+    <p>Pizzaria Fatec – 2026</p>
+  </footer>
+
+</body>
+
+</html>
